@@ -4,7 +4,6 @@ ec2-route53-lambdas
 Collection of Lambda functions to better integrate AWS compute (EC2) and DNS
 (Route53) resources.
 
-
 Installation / Deployment
 -------------------------
 
@@ -12,9 +11,7 @@ The functions are packaged inside a module named ``ec2_route53_lambdas``, so
 that they can be include programatically if desired, but the most common usage
 will be to deploy them directly to your AWS account.
 
-To make that easier, a Cloudformation stack is provided, that can be deployed
 using `stacker <https://github.com/remind101/stacker>`_. To use it, copy
-``cloudformation/config.env.example`` to ``cloudformation/config.env``,
 and edit it with your own settings:
 
 .. code:: yaml
@@ -24,9 +21,7 @@ and edit it with your own settings:
     ec2_dns_vpcs: vpc-11111111,vpc-22222222
     ec2_dns_domains: i.prod.aws.example.com,i.dev.aws.example.com
 
-Then run ``cloudformation/deploy.sh`` after setting up your AWS credentials with
 environment variables (e.g. ``AWS_PROFILE`` and ``AWS_DEFAULT_REGION``). The
-namespace will be used to create an S3 bucket and prefix the CloudFormation
 resource names. The VPCs and domains will be matched in the corresponding
 position in their list (separated by commas). So in the example above, the
 instances in ``vpc-11111111`` will have records created in
@@ -37,10 +32,8 @@ different environment files by specifying all the ``stacker`` options:
 
 ::
 
-    cd cloudformation
     source venv/bin/activate
     AWS_DEFAULT_REGION=us-east-1 stacker build -i -t us-east-1.env stack.yml
-
 
 EC2 Instances to Route53 synchronization
 ----------------------------------------
@@ -76,7 +69,6 @@ subscribed to without setting up CloudTrail.
 For each suitable instance, records will be created as follows (listed in BIND
 syntax, with the base domain implied)
 
-
 Instance ID
     ::
 
@@ -111,7 +103,6 @@ Name Tag (Numbered)
         web-server-1  IN  A  10.0.0.104
         web-server-2  IN  A  10.0.0.105
 
-
 Required Permissions
 --------------------
 
@@ -126,7 +117,6 @@ to the chosen Route53 hosted zone:
 - ``route53:ChangeResourceRecordSets``
 - ``route53:ListResourceRecordSets``
 - ``route53:GetChange``
-
 
 License (MIT)
 -------------
